@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine's Message for ATE</title>
+<style>
+/* Reset */
+* {margin:0; padding:0; box-sizing:border-box;}
+body, html {
+  height:100%; width:100%;
+  font-family: Arial, sans-serif;
+  background: #ff4b5c; /* Red background */
+  display:flex; justify-content:center; align-items:center;
+  overflow:hidden;
+}
+
+/* Container */
+.container {
+  text-align:center;
+  color:white;
+  position:relative;
+  max-width:600px;
+  padding:20px;
+}
+
+/* Name */
+.name {
+  font-size:36px;
+  font-weight:bold;
+  margin-bottom:15px;
+  opacity:0;
+  transition: opacity 0.5s;
+}
+
+/* Message */
+.message {
+  font-size:18px;
+  line-height:1.6;
+  max-height:400px;
+  overflow-y:auto;
+  margin:0 auto;
+  opacity:0;
+  text-align:left;
+  padding-right:10px;
+}
+
+/* Scrollbar styling */
+.message::-webkit-scrollbar {
+  width:6px;
+}
+.message::-webkit-scrollbar-thumb {
+  background: rgba(255,255,255,0.5);
+  border-radius:3px;
+}
+
+/* Button */
+button {
+  padding:15px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:10px;
+  background:white;
+  color:black;
+  cursor:pointer;
+  transition:0.3s;
+  margin-top:20px;
+}
+
+button:hover {
+  background:#ff6e7f;
+  color:white;
+}
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  width: 15px; height: 15px;
+  background: red;
+  transform: rotate(45deg);
+  animation: floatUp linear infinite;
+}
+.heart:before, .heart:after {
+  content: "";
+  position: absolute;
+  width: 15px; height: 15px;
+  background: red;
+  border-radius: 50%;
+}
+.heart:before {top:-7.5px; left:0;}
+.heart:after {left:7.5px; top:0;}
+
+@keyframes floatUp {
+  0% {transform: translateY(0) rotate(45deg);}
+  100% {transform: translateY(-600px) rotate(45deg); opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="name" id="name">ATE ❤️</div>
+  <div class="message" id="message"></div>
+  <button id="showBtn">Open Message</button>
+</div>
+
+<script>
+// Floating hearts
+for(let i=0;i<25;i++){
+  let heart = document.createElement('div');
+  heart.className='heart';
+  heart.style.left=Math.random()*window.innerWidth+'px';
+  heart.style.animationDuration=(2+Math.random()*4)+'s';
+  heart.style.width=(10+Math.random()*15)+'px';
+  heart.style.height=heart.style.width;
+  document.body.appendChild(heart);
+}
+
+// Long message
+const text = `Happy Valentine’s Day, ate. ❤️
+
+I want to start by saying sorry for what happened and for my attitude. I know I hurt you, and I regret the way I acted. Hindi ko dapat hinayaan na manaig yung emotions ko, and I know you didn’t deserve that. I’m really sorry, ate.
+
+I want you to know that sometimes I overthink a lot, and it’s not because I don’t trust you, but because natatakot lang ako mawala ka. I realize now that what I really needed was assurance, and I’m sorry if I handled it the wrong way. pero hindi ko naipaliwanag nang maayos. Instead of expressing it properly, I ended up hurting you, and I feel bad about that.
+
+Please know that you mean so much to me. You’re very important to me, ate, and I hate knowing that I’m the reason why you’re hurting. Hindi ako sanay na nakita kitang umiyak dahil don, I never want to be someone who makes you feel unappreciated or unloved.
+
+I’m sorry for my mistakes, and I promise I’ll work on myself and my attitude. I want to be better for you, and for us. Thank you for your patience, for understanding me, and for staying even when things aren’t easy, and for loving me even when I’m not at my best.
+
+Ate, mahal na mahal kita. Ikaw yung pahinga ko, yung comfort ko, at yung taong gusto kong makasama sa lahat ng bagay. Kahit may misunderstandings tayo, ikaw pa rin ang pipiliin ko araw-araw. I’m grateful for you, for your love, and for everything you do. I hope you never forget how special you are to me.
+
+I love you so much, ate. Happy Valentine’s Day. 🤍`;
+
+let i = 0;
+
+const btn = document.getElementById('showBtn');
+btn.addEventListener('click', () => {
+  btn.style.display='none';
+  document.getElementById('name').style.opacity=1;
+  
+  function typeWriter(){
+    if(i < text.length){
+      const msg = document.getElementById('message');
+      msg.style.opacity=1;
+      msg.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter,25); // Faster typing for long message
+      msg.scrollTop = msg.scrollHeight; // auto-scroll
+    }
+  }
+  typeWriter();
+});
+</script>
+
+</body>
+</html>
